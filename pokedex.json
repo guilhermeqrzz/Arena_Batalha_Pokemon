@@ -1,0 +1,112 @@
+[
+    {
+        "nome": "Pikachu",
+        "tipo": "Eletrico",
+        "hp": 100,
+        "ataques": [
+            {"nome": "Choque do Trovao", "dano": 35, "precisao": 95},
+            {"nome": "Investida Eletrica", "dano": 45, "precisao": 85},
+            {"nome": "Cauda de Ferro", "dano": 40, "precisao": 90},
+            {"nome": "Trovao", "dano": 55, "precisao": 75}
+        ]
+    },
+    {
+        "nome": "Charizard",
+        "tipo": "Fogo",
+        "hp": 150,
+        "ataques": [
+            {"nome": "Lanca-chamas", "dano": 40, "precisao": 90},
+            {"nome": "Corte de Ar", "dano": 30, "precisao": 95},
+            {"nome": "Explosao de Fogo", "dano": 55, "precisao": 75},
+            {"nome": "Garra de Dragao", "dano": 45, "precisao": 85}
+        ]
+    },
+    {
+        "nome": "Blastoise",
+        "tipo": "Agua",
+        "hp": 140,
+        "ataques": [
+            {"nome": "Jato de Agua", "dano": 35, "precisao": 95},
+            {"nome": "Hidro Bomba", "dano": 55, "precisao": 75},
+            {"nome": "Mordida", "dano": 40, "precisao": 90},
+            {"nome": "Pulso de Agua", "dano": 45, "precisao": 85}
+        ]
+    },
+    {
+        "nome": "Venusaur",
+        "tipo": "Planta",
+        "hp": 145,
+        "ataques": [
+            {"nome": "Chicote de Vinha", "dano": 35, "precisao": 95},
+            {"nome": "Folha Navalha", "dano": 40, "precisao": 90},
+            {"nome": "Raio Solar", "dano": 60, "precisao": 70},
+            {"nome": "Bomba de Semente", "dano": 45, "precisao": 85}
+        ]
+    },
+    {
+        "nome": "Gengar",
+        "tipo": "Fantasma",
+        "hp": 110,
+        "ataques": [
+            {"nome": "Bola Sombria", "dano": 50, "precisao": 85},
+            {"nome": "Lambida", "dano": 25, "precisao": 100},
+            {"nome": "Pulso Sombrio", "dano": 45, "precisao": 90},
+            {"nome": "Bomba de Lodo", "dano": 55, "precisao": 80}
+        ]
+    },
+    {
+        "nome": "Snorlax",
+        "tipo": "Normal",
+        "hp": 180,
+        "ataques": [
+            {"nome": "Investida", "dano": 35, "precisao": 95},
+            {"nome": "Golpe Pesado", "dano": 50, "precisao": 85},
+            {"nome": "Cabeçada", "dano": 45, "precisao": 90},
+            {"nome": "Hiper Raio", "dano": 65, "precisao": 70}
+        ]
+    },
+    {
+        "nome": "Lucario",
+        "tipo": "Lutador",
+        "hp": 130,
+        "ataques": [
+            {"nome": "Esfera de Aura", "dano": 45, "precisao": 95},
+            {"nome": "Palma da Forca", "dano": 40, "precisao": 90},
+            {"nome": "Golpe de Metal", "dano": 50, "precisao": 85},
+            {"nome": "Ataque Rapido", "dano": 30, "precisao": 100}
+        ]
+    },
+    {
+        "nome": "Gyarados",
+        "tipo": "Agua",
+        "hp": 160,
+        "ataques": [
+            {"nome": "Cascata", "dano": 45, "precisao": 90},
+            {"nome": "Mordida", "dano": 35, "precisao": 95},
+            {"nome": "Hidro Bomba", "dano": 60, "precisao": 75},
+            {"nome": "Cauda de Dragao", "dano": 50, "precisao": 85}
+        ]
+    },
+    {
+        "nome": "Arcanine",
+        "tipo": "Fogo",
+        "hp": 140,
+        "ataques": [
+            {"nome": "Presas de Fogo", "dano": 40, "precisao": 95},
+            {"nome": "Lanca-chamas", "dano": 45, "precisao": 90},
+            {"nome": "Velocidade Extrema", "dano": 35, "precisao": 100},
+            {"nome": "Explosao de Fogo", "dano": 60, "precisao": 75}
+        ]
+    },
+    {
+        "nome": "Dragonite",
+        "tipo": "Dragao",
+        "hp": 170,
+        "ataques": [
+            {"nome": "Garra de Dragao", "dano": 45, "precisao": 90},
+            {"nome": "Asa de Aco", "dano": 40, "precisao": 95},
+            {"nome": "Ultraje", "dano": 60, "precisao": 80},
+            {"nome": "Hipervoz", "dano": 55, "precisao": 85}
+        ]
+    }
+]

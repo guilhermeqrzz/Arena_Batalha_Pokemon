@@ -1,0 +1,22 @@
+[
+    {
+        "vencedor": "Guilherme",
+        "treinador": "Guilherme",
+        "equipe_vencedora": [
+            "Pikachu",
+            "Charizard",
+            "Blastoise"
+        ],
+        "turnos": 15
+    },
+    {
+        "vencedor": "Admin",
+        "treinador": "Admin",
+        "equipe_vencedora": [
+            "Venusaur",
+            "Arcanine",
+            "Blastoise"
+        ],
+        "turnos": 11
+    }
+]
