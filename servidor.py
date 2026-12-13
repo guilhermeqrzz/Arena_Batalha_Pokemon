@@ -104,10 +104,10 @@ ip = input("IP para hospedar (127.0.0.1 ou 0.0.0.0): ")
 if ip == "":
     ip = "127.0.0.1"
 
-porta = input("Porta do servidor (padrão 5000): ")
+porta = input("Porta do servidor (padrão 8080): ")
 
 if porta == "":
-    porta = 5000
+    porta = 8080
 else:
     porta = int(porta)
 
