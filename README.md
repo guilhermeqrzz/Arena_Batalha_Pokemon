@@ -81,6 +81,6 @@ Além das funcionalidades principais, o projeto também possui recursos adiciona
 
 ## 8. Integrantes
 
-- [Alysson Luan Almeida Machado]
-- [Guilherme Queiroz Carvalho]
+- Alysson Luan Almeida Machado
+- Guilherme Queiroz Carvalho
 
