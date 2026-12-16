@@ -35,29 +35,46 @@ def mostrar_equipe(equipe, indice_ativo):
         if i == indice_ativo:
             situacao += " - ATIVO"
 
-        print(
-            str(i + 1) + ". " +
-            pokemon["nome"] +
-            " | HP: " + str(pokemon["hp_atual"]) +
-            "/" + str(pokemon["hp"]) +
-            " | " + situacao
-        )
+        print(f"{i + 1}. {pokemon['nome']} | HP: {pokemon['hp_atual']}/{pokemon['hp']} | {situacao}")
 
+while True:
+    ip = input("IP do servidor: ")
 
-ip = input("IP do servidor: ")
+    try:
+        socket.inet_aton(ip)
+        break
+    except OSError:
+        print("IP Inválido! Tente novamente.")
 
-porta = input("Porta do servidor: ")
-porta = int(porta)
+while True:
+    porta = input("Porta do servidor: ")
+
+    try:
+        porta = int(porta)
+
+        if porta >= 1 and porta <= 65535:
+            break
+        else:
+            print("A porta deve estar entre 1 e 65535.")
+
+    except ValueError:
+        print("Digite apenas números para a porta.")
 
 treinador = input("Nome do treinador: ")
 
 
 cliente = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-cliente.connect((ip, porta))
+try:
+    cliente.connect((ip, porta))
+    print("\nConectado ao servidor!")
 
-print("\nConectado ao servidor!")
+except OSError:
+    print("\nNão foi possível conectar ao servidor. ")
+    print("Verifique se o servidor estar ligado e se o IP e a porta estão corretos.")
 
+    cliente.close()
+    exit()
 
 dados = receber_json(cliente)
 
@@ -75,12 +92,7 @@ for i in range(len(pokedex)):
 
     pokemon = pokedex[i]
 
-    print(
-        str(i + 1) + ". " +
-        pokemon["nome"] +
-        " | Tipo: " + pokemon["tipo"] +
-        " | HP: " + str(pokemon["hp"])
-    )
+    print(f"{i + 1}. {pokemon['nome']} | Tipo: {pokemon['tipo']} | HP: {pokemon['hp']}")
 
 
 equipe_escolhida = []
@@ -91,10 +103,7 @@ while len(equipe_escolhida) < 3:
 
     print(f"\nPokémon escolhidos: {equipe_escolhida}")
 
-    escolha = input(
-        "Digite o número do Pokémon " +
-        str(len(equipe_escolhida) + 1) + ": "
-    )
+    escolha = input(f"Digite o número do Pokémon {len(equipe_escolhida) + 1}: ")
 
     try:
         numero = int(escolha)
@@ -156,7 +165,7 @@ while True:
 
         print("\n")
         print("------------------------------------")
-        print(f"           RODADA {dados["rodada"]}")
+        print(f"           RODADA {dados['rodada']}")
         print("------------------------------------")
 
         print(f"\nTREINADOR: {treinador}")
@@ -170,21 +179,9 @@ while True:
 
         print("\n---------- BATALHA ----------")
 
-        print(
-            "\nSeu Pokémon: " +
-            pokemon_jogador["nome"] +
-            " | HP: " +
-            str(pokemon_jogador["hp_atual"]) +
-            "/" + str(pokemon_jogador["hp"])
-        )
+        print(f"\nSeu Pokémon: {pokemon_jogador['nome']} | HP: {pokemon_jogador['hp_atual']}/{pokemon_jogador['hp']}")
 
-        print(
-            "\nPokémon adversário: " +
-            pokemon_cpu["nome"] +
-            " | HP: " +
-            str(pokemon_cpu["hp_atual"]) +
-            "/" + str(pokemon_cpu["hp"])
-        )
+        print(f"\nPokémon adversário: {pokemon_cpu['nome']} | HP: {pokemon_cpu['hp_atual']}/{pokemon_cpu['hp']}")
 
 
         print("\nATAQUES DISPONÍVEIS:")
@@ -193,12 +190,7 @@ while True:
 
             ataque = pokemon_jogador["ataques"][i]
 
-            print(
-                str(i + 1) + ". " +
-                ataque["nome"] +
-                " | Dano: " + str(ataque["dano"]) +
-                " | Precisão: " + str(ataque["precisao"]) + "%"
-            )
+            print(f"{i + 1}. {ataque['nome']} | Dano: {ataque['dano']} | Precisão: {ataque['precisao']}%")
 
 
         print("\n5. Trocar Pokémon")
@@ -241,12 +233,7 @@ while True:
                         if pokemon["hp_atual"] > 0:
                             if i != indice_jogador:
 
-                                print(
-                                    str(i + 1) + ". " +
-                                    pokemon["nome"] +
-                                    " | HP: " +
-                                    str(pokemon["hp_atual"])
-                                )
+                                print(f"{i + 1}. {pokemon['nome']} | HP: {pokemon['hp_atual']}")
 
 
                     while True:
@@ -327,13 +314,10 @@ while True:
 
 
         print("\nPokémon vivos:")
-        print(f"Jogador: {dados["vivos_jogador"]}")
-        print(f"Computador: {dados["vivos_cpu"]}")
+        print(f"Jogador: {dados['vivos_jogador']}")
+        print(f"Computador: {dados['vivos_cpu']}")
 
-        print(
-            "Poções utilizadas: " +
-            str(dados["pocoes_usadas"]) + "/2"
-        )
+        print(f"Poções utilizadas: {dados['pocoes_usadas']}/2")
 
 
         if dados["fim"] == "VITORIA":
@@ -374,12 +358,7 @@ while True:
 
                     if pokemon["hp_atual"] > 0:
 
-                        print(
-                            str(i + 1) + ". " +
-                            pokemon["nome"] +
-                            " | HP: " +
-                            str(pokemon["hp_atual"])
-                        )
+                        print(f"{i + 1}. {pokemon['nome']} | HP: {pokemon['hp_atual']}")
 
 
                 escolha = input("Escolha seu novo Pokémon: ")

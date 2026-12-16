@@ -18,5 +18,15 @@
             "Blastoise"
         ],
         "turnos": 11
+    },
+    {
+        "vencedor": "Teste",
+        "treinador": "Teste",
+        "equipe_vencedora": [
+            "Blastoise",
+            "Snorlax",
+            "Arcanine"
+        ],
+        "turnos": 10
     }
 ]

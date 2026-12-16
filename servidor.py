@@ -99,17 +99,34 @@ def salvar_hall_da_fama(vencedor, treinador, equipe, turnos):
         json.dump(historico, arquivo, indent=4, ensure_ascii=False)
 
 
-ip = input("IP para hospedar (127.0.0.1 ou 0.0.0.0): ")
+while True:
+    ip = input("IP para hospedar (127.0.0.1 ou 0.0.0.0): ")
 
-if ip == "":
-    ip = "127.0.0.1"
+    if ip == "":
+        ip = "127.0.0.1"
 
-porta = input("Porta do servidor (padrão 8080): ")
+    try:
+        socket.inet_aton(ip)
+        break
+    except OSError:
+        print("IP Inválido. Tente Novamente.")
 
-if porta == "":
-    porta = 8080
-else:
-    porta = int(porta)
+while True:
+    porta = input("Porta do servidor (padrão 8080): ")
+
+    if porta == "":
+        porta = 8080
+        break
+
+    try:
+        porta = int(porta)
+        if porta >= 1 and porta <= 65535:
+            break
+        else:
+            print("A porta deve estar entre 1 e 65535.")
+
+    except ValueError:
+        print("Digite apenas números para a porta.")
 
 
 with open("pokedex.json", "r", encoding="utf-8") as arquivo:
@@ -118,10 +135,19 @@ with open("pokedex.json", "r", encoding="utf-8") as arquivo:
 
 servidor = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 
-servidor.bind((ip, porta))
-servidor.listen()
+try:
+    servidor.bind((ip, porta))
+    servidor.listen()
 
-print("\nServidor aguardando conexão...")
+    print("\nServidor aguardando conexão...")
+
+except OSError as erro:
+    print("Não foi possível iniciar o servidor.")
+    print("Verifique o IP e se a porta estar disponível.")
+    print(f"Detalhes: {erro}")
+
+    servidor.close()
+    exit()
 
 conexao, endereco = servidor.accept()
 
@@ -277,11 +303,7 @@ while True:
             if pokemon_cpu["hp_atual"] < 0:
                 pokemon_cpu["hp_atual"] = 0
 
-            log.append(
-                pokemon_jogador["nome"] + " usou " +
-                ataque["nome"] + " e causou " +
-                str(dano) + " de dano!"
-            )
+            log.append(f"{pokemon_jogador['nome']} usou {ataque['nome']} e causou {dano} de dano!")
 
             if multiplicador == 1.5:
                 log.append("Foi super efetivo!")
@@ -290,13 +312,11 @@ while True:
                 log.append("Não foi muito efetivo...")
 
         else:
-            log.append(
-                pokemon_jogador["nome"] + " errou o ataque!"
-            )
+            log.append(f"{pokemon_jogador['nome']} errou o ataque!")
 
         if pokemon_cpu["hp_atual"] == 0:
 
-            log.append(pokemon_cpu["nome"] + " foi derrotado!")
+            log.append(f"{pokemon_cpu['nome']} foi derrotado!")
 
             vivos = contar_vivos(equipe_cpu)
 
@@ -305,10 +325,7 @@ while True:
                     equipe_cpu, indice_cpu
                 )
 
-                log.append(
-                    "O computador enviou " +
-                    equipe_cpu[indice_cpu]["nome"] + "!"
-                )
+                log.append(f"O computador enviou {equipe_cpu[indice_cpu]['nome']}!")
 
             cpu_foi_derrotado = True
 
@@ -327,10 +344,7 @@ while True:
                         encontrado = True
 
         if encontrado:
-            log.append(
-                "O jogador trocou para " +
-                equipe_jogador[indice_jogador]["nome"] + "!"
-            )
+            log.append(f"O jogador trocou para {equipe_jogador[indice_jogador]['nome']}!")
         else:
             enviar_json(conexao, {
                 "tipo": "erro",
@@ -364,10 +378,7 @@ while True:
 
         pocoes_usadas += 1
 
-        log.append(
-            pokemon_jogador["nome"] +
-            " recuperou HP usando uma poção!"
-        )
+        log.append(f"{pokemon_jogador['nome']} recuperou HP usando uma poção!")
 
 
     else:
@@ -398,11 +409,7 @@ while True:
             if pokemon_jogador["hp_atual"] < 0:
                 pokemon_jogador["hp_atual"] = 0
 
-            log.append(
-                pokemon_cpu["nome"] + " usou " +
-                ataque_cpu["nome"] + " e causou " +
-                str(dano) + " de dano!"
-            )
+            log.append(f"{pokemon_cpu['nome']} usou {ataque_cpu['nome']} e causou {dano} de dano!")
 
             if multiplicador == 1.5:
                 log.append("O ataque foi super efetivo!")
@@ -411,13 +418,11 @@ while True:
                 log.append("O ataque não foi muito efetivo...")
 
         else:
-            log.append(
-                pokemon_cpu["nome"] + " errou o ataque!"
-            )
+            log.append(f"{pokemon_cpu['nome']} errou o ataque!")
 
         if pokemon_jogador["hp_atual"] == 0:
 
-            log.append(pokemon_jogador["nome"] + " foi derrotado!")
+            log.append(f"{pokemon_jogador['nome']} foi derrotado!")
 
 
     vivos_jogador = contar_vivos(equipe_jogador)
